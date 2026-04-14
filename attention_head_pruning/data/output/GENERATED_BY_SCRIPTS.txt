@@ -1,0 +1,20 @@
+This directory is auto-populated by the scripts.
+
+After run_pipeline.py:
+  <run_name>/
+    pruned_model/
+      config.json
+      model.safetensors
+      tokenizer files
+      head_prune_spec.json    ← which heads were pruned, per layer
+    eval_results/
+      detailed.csv            ← per-row metrics
+      summary.json            ← aggregated metrics
+
+After sweep.py:
+  sweep_<timestamp>/
+    ratio10_alpha7/           ← one subfolder per experiment
+    ratio20_alpha7/
+    ratio30_alpha7/
+    ratio40_alpha7/
+    sweep_summary_<ts>.json   ← ranked comparison of all runs

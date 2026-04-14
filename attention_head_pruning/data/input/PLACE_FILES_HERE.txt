@@ -1,0 +1,20 @@
+Place the following JSONL files here before running any scripts:
+
+Required files:
+  ansible_test_20.jsonl       — eval / calibration (20 file)
+  ansible_train_80.jsonl      — calibration data for pruning importance scoring
+  ansible_train_100.jsonl     — full training set (optional, for larger calibration)
+
+Expected schema (one JSON object per line):
+  {
+    "folder":   "<folder_id>",
+    "prompt":   "<ansible task instruction>",
+    "chosen":   "<good YAML playbook>",
+    "rejected": "<poor YAML playbook>"
+  }
+
+Notes:
+  - prune.py uses --calib_jsonl for calibration (importance scoring)
+  - eval.py  uses --eval_jsonl  for evaluation (metric measurement)
+  - Recommended: use ansible_train_80.jsonl for calibration,
+                 ansible_test_20.jsonl for eval
